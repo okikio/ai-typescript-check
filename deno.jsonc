@@ -1,4 +1,5 @@
 {
+  "exports": "./mod.ts",
   "tasks": {
     "build": "deno run -A script/build.ts",
     "start": "deno run -A --unstable-kv mod.ts",
