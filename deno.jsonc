@@ -1,7 +1,23 @@
 {
   "tasks": {
     "build": "deno run -A script/build.ts",
-    "start": "deno run -A --unstable mod.ts",
-    "dev": "deno run -A --unstable --watch mod.ts",
+    "start": "deno run -A --unstable-kv mod.ts",
+    "dev": "deno run -A --unstable-kv --watch mod.ts"
+  },
+  "imports": {
+    "@amoutonbrady/lz-string": "npm:@amoutonbrady/lz-string@^0.1.0",
+    "@oak/oak": "jsr:@oak/oak@^17.2.0",
+    "@shikijs/rehype": "npm:@shikijs/rehype@3.7.0",
+    "@shikijs/twoslash": "npm:@shikijs/twoslash@3.7.0",
+    "@std/path": "jsr:@std/path@^1.1.6",
+    "@std/yaml": "jsr:@std/yaml@^1.1.2",
+    "@tajpouria/cors": "jsr:@tajpouria/cors@^1.2.1",
+    "rehype-raw": "npm:rehype-raw@^7.0.0",
+    "rehype-stringify": "npm:rehype-stringify@^10.0.1",
+    "remark-gfm": "npm:remark-gfm@^4.0.1",
+    "remark-parse": "npm:remark-parse@^11.0.0",
+    "remark-rehype": "npm:remark-rehype@^11.1.2",
+    "typescript": "npm:typescript@^6",
+    "unified": "npm:unified@^11.0.5"
   }
 }
