@@ -19,5 +19,7 @@ export { default as toHtml } from "rehype-stringify";
 
 export { transformerTwoslash } from "@shikijs/twoslash";
 
+export { undent } from "@okikio/undent";
+
 export { default as html, h, Fragment } from "https://deno.land/x/htm/mod.ts";
 export { default as ColorScheme } from "https://deno.land/x/htm/plugins/color-scheme.ts";

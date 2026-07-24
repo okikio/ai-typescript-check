@@ -2,12 +2,13 @@
   "exports": "./mod.ts",
   "tasks": {
     "build": "deno run -A script/build.ts",
-    "start": "deno run -A --unstable-kv mod.ts",
-    "dev": "deno run -A --unstable-kv --watch mod.ts"
+    "start": "deno serve -A --unstable-kv --parallel mod.ts",
+    "dev": "deno serve -A --unstable-kv --parallel --watch mod.ts"
   },
   "imports": {
     "@amoutonbrady/lz-string": "npm:@amoutonbrady/lz-string@^0.1.0",
     "@oak/oak": "jsr:@oak/oak@^17.2.0",
+    "@okikio/undent": "jsr:@okikio/undent@^0.3.3",
     "@shikijs/rehype": "npm:@shikijs/rehype@3.7.0",
     "@shikijs/twoslash": "npm:@shikijs/twoslash@3.7.0",
     "@std/path": "jsr:@std/path@^1.1.6",

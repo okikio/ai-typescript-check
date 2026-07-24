@@ -3,6 +3,7 @@ import type { TwoSlashOptions } from "./vendor/twoslash.ts";
 import { cors, oak, parse, path } from "./deps.ts";
 import { TwoslashError, twoslasher } from "./vendor/twoslash.ts";
 import JSON5 from "./vendor/json5.ts";
+import { renderApiReference } from "./api-reference.ts";
 
 // Destructure necessary components from oak (similar to Express.js in Node.js)
 const { Application, Router, send, isHttpError, Status } = oak;
@@ -49,14 +50,28 @@ router
     const { ext } = context.params;
     context.response.redirect(`/favicon/favicon.${ext}`);
   })
-  // Route openapi.json for a future swagger ui docs route
+  // Interactive API reference powered by Scalar.
+  .get("/docs", (context) => {
+    context.response.type = "text/html";
+    context.response.body = renderApiReference({
+      title: "TypeScript Analyzer API Reference",
+      specUrl: "/.well-known/openapi.json",
+      theme: "default",
+      layout: "modern",
+      defaultHttpClient: { targetKey: "shell", clientKey: "curl" },
+    });
+  })
+  .get("/reference", (context) => {
+    context.response.redirect("/docs");
+  })
+  // Machine-readable OpenAPI document consumed by Scalar and other clients.
   .get("/.well-known/openapi.json", async (context) => {
-    const uint8arr = await Deno.readFile(
-      join(__dirname, `./static/.well-known/openapi.yaml`),
+    const source = await Deno.readTextFile(
+      join(__dirname, "./static/.well-known/openapi.yaml"),
     );
-    context.response.body = await parse(
-      new TextDecoder().decode(uint8arr),
-    ) as Record<string, string>;
+
+    context.response.type = "application/json";
+    context.response.body = parse(source) as Record<string, unknown>;
   })
   // Route for serving static files
   .get("/:staticPath(.well-known|favicon)/:fileName", async (context) => {
@@ -292,5 +307,10 @@ app.use((context) => {
 });
 
 // Start the application and make it listen on port 8000
-console.info("CORS-enabled web server listening on port 8000");
-await app.listen({ port: 8000 });
+// console.info("CORS-enabled web server listening on port 8000");
+// await app.listen({ port: 8000 });
+
+// Handler module: describes how to handle a request.
+export default {
+  fetch: app.fetch.bind(app),
+} satisfies Deno.ServeDefaultExport;

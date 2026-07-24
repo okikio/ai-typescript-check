@@ -105,3 +105,4 @@ dist
 
 # deno lock
 deno.lock
+.DS_Store
